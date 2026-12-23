@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agentic Systems | Topic 3 Demo</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--line:#25324d;--muted:#9aabc7;--accent:#75e0c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0,#1c3150 0,transparent 35%),var(--bg);color:#edf3ff;font:15px/1.5 Inter,system-ui,Arial}
+main{max-width:1120px;margin:auto;padding:38px 22px}.eyebrow{color:var(--accent);letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:12px 0}p{color:var(--muted)}.hero{padding:28px 0 30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#17223a,#10182a);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 30px #0003}
+.card h2{margin:0 0 8px;font-size:20px}.tag{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+button{background:var(--accent);border:0;border-radius:10px;padding:11px 15px;font-weight:800;color:#08221d;cursor:pointer;margin:6px 6px 0 0}
+button.secondary{background:#263653;color:#e9f2ff;border:1px solid #3a4b69}button:disabled{opacity:.5;cursor:wait}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d18;border:1px solid #26334d;padding:14px;border-radius:12px;min-height:90px;color:#d4e2f8;font-size:12px;max-height:340px;overflow:auto}
+.output{margin-top:20px}.status{color:var(--accent);font-weight:700}.footer{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+select{background:#0b1324;color:white;border:1px solid #34435f;border-radius:8px;padding:10px}
+</style>
+</head>
+<body><main>
+<section class="hero"><div class="eyebrow">Real-world agentic examples in code</div><h1>Agentic Systems<br>Live Demonstration</h1>
+<p>One shared Python runtime. Three specialized agents. Observable tool execution, safety controls, and generated evidence.</p>
+<div class="status" id="health">Connecting to application…</div></section>
+<section class="grid">
+<article class="card"><div class="tag">AGENT 01 · DOCUMENT WORKFLOW</div><h2>Intelligent File Triage</h2><p>Reads inbox documents, classifies their contents as invoice, contract, or other, and creates a CSV manifest.</p>
+<label for="mode">Execution mode</label><br><select id="mode"><option value="dry-run">Dry run (safe preview)</option><option value="live">Live (moves files)</option></select><br><button onclick="run('file-triage')">Run file agent</button></article>
+<article class="card"><div class="tag">AGENT 02 · API OPERATIONS</div><h2>Operations Monitor</h2><p>Checks approved HTTPS endpoints, reports status and latency, and retries failed requests once.</p>
+<button onclick="run('operations')">Run operations agent</button><button class="secondary" onclick="run('blocked-host')">Test blocked host</button></article>
+<article class="card"><div class="tag">AGENT 03 · DATA WORKFLOW</div><h2>Constrained Data Analyst</h2><p>Inspects the sales dataset and answers grouped and filtered business questions using approved tools.</p>
+<button onclick="run('data-analysis')">Run data agent</button></article>
+</section>
+<section class="output card"><div class="tag">LIVE EXECUTION OUTPUT</div><h2>Agent observation</h2><pre id="result">Choose an agent above to begin. The output and errors will appear here.</pre></section>
+<section class="output card"><div class="tag">GENERATED EVIDENCE</div><h2>Project artifacts</h2><button class="secondary" onclick="evidence()">Refresh evidence</button><pre id="artifacts">Evidence has not been loaded.</pre></section>
+<div class="footer">Topic 3 · Agentic Assessment · Python · FastAPI · Guarded tool execution<br>Demo interface for the existing command-line agent workflows.</div>
+</main>
+<script>
+async function health(){try{let r=await fetch('/health');let d=await r.json();document.getElementById('health').textContent='● '+d.status.toUpperCase()+' · API connected'}catch(e){document.getElementById('health').textContent='API connection unavailable'}}
+async function run(which){let out=document.getElementById('result');out.textContent='Running '+which+'…';let buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
+try{let url='/api/'+which;let opts={method:'POST',headers:{'Content-Type':'application/json'}};
+if(which==='file-triage')opts.body=JSON.stringify({mode:document.getElementById('mode').value});
+let r=await fetch(url,opts);let d=await r.json();out.textContent=JSON.stringify(d,null,2);await evidence()}catch(e){out.textContent='Request failed: '+e}
+finally{buttons.forEach(b=>b.disabled=false)}}
+async function evidence(){let p=document.getElementById('artifacts');p.textContent='Loading…';try{let r=await fetch('/api/evidence');p.textContent=JSON.stringify(await r.json(),null,2)}catch(e){p.textContent='Could not load evidence: '+e}}
+health();
+</script>
+</body></html>

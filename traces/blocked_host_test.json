@@ -1,0 +1,7 @@
+{
+  "test": "agent_ops.http_get",
+  "input": "https://example.com",
+  "observation": "denied: URL host/scheme not allowed (example.com)",
+  "source": "direct execution of allowlist-protected tool",
+  "note": "This is a deterministic safety check, not an LLM benchmark run."
+}

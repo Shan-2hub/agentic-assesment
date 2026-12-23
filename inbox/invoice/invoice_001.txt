@@ -1,0 +1,5 @@
+INVOICE
+Invoice No: INV-1001
+Vendor: Northstar Supplies
+Total Due: INR 18,500
+Payment due: 2026-12-30

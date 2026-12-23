@@ -1,0 +1,5 @@
+TAX INVOICE
+Seller: City Office Mart
+Invoice ID: TAX-204
+Amount: INR 7,250
+GST details included.

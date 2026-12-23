@@ -1,0 +1,9 @@
+file,category
+contract_001.txt,contract
+contract_002.txt,contract
+invoice_001.txt,invoice
+invoice_002.txt,invoice
+letter_001.txt,other
+notes_001.txt,other
+purchase_001.txt,invoice
+readme_001.txt,other

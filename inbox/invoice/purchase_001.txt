@@ -1,0 +1,3 @@
+PURCHASE INVOICE
+Purchase order reference: PO-8831
+Grand total: INR 42,000
